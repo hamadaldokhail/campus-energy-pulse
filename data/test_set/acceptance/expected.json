@@ -1,0 +1,71 @@
+{
+  "batches": {
+    "A": "b20261101T0600Z",
+    "B": "b20261101T0700Z",
+    "C": "b20261101T0800Z",
+    "D": "b20261101T1000Z",
+    "E": "b20261102T0500Z",
+    "F": "b20261102T0600Z"
+  },
+  "replay_batch": "b20261101T0600Z",
+  "resume_stop_after": 3,
+  "correction": {
+    "meter_id": "M-T1",
+    "interval_start": "2026-11-01T06:15:00Z",
+    "before_kwh": 12.0,
+    "after_kwh": 16.0,
+    "building_id": "B-T1",
+    "unaffected_building_id": "B-T2",
+    "local_date": "2026-11-01"
+  },
+  "stale_revision": {
+    "meter_id": "M-T2",
+    "interval_start": "2026-11-01T06:30:00Z",
+    "kwh": 33.0,
+    "revision": 2
+  },
+  "conflict": {
+    "meter_id": "M-T2",
+    "interval_start": "2026-11-01T06:00:00Z",
+    "kept_kwh": 30.0,
+    "rejected_kwh": 35.0
+  },
+  "invalid_correction": {
+    "meter_id": "M-T2",
+    "interval_start": "2026-11-01T06:15:00Z",
+    "kwh": 31.0
+  },
+  "late": {
+    "meter_id": "M-T1",
+    "interval_start": "2026-11-01T20:45:00Z",
+    "belongs_to": "2026-11-01",
+    "arrives_on": "2026-11-02",
+    "batch_id": "b20261102T0500Z",
+    "building_id": "B-T1"
+  },
+  "quarantine_reasons": {
+    "NOT_15_MIN_ALIGNED": 1,
+    "UNKNOWN_METER": 1,
+    "NEGATIVE_KWH": 2,
+    "MISSING_FIELD:kwh": 1
+  },
+  "never_counted_keys": [
+    [
+      "M-T2",
+      "2026-11-01T06:45:00Z"
+    ],
+    [
+      "M-T1",
+      "2026-11-01T06:30:00Z"
+    ]
+  ],
+  "leakage": {
+    "meter_id": "M-T1",
+    "prediction_at": "2026-11-01T07:00:00Z",
+    "expected": {
+      "last_known_kwh": 12.0,
+      "avg_kwh_last_4_intervals": 11.0,
+      "readings_in_last_4_intervals": 2
+    }
+  }
+}

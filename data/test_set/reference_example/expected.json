@@ -1,0 +1,14 @@
+{
+  "threshold_kwh": 20.0,
+  "after_step_3": {
+    "batch_id": "b20261101T0700Z",
+    "total_kwh": 22.0,
+    "coverage_pct": 50.0
+  },
+  "final": {
+    "total_kwh": 50.0,
+    "coverage_pct": 75.0,
+    "spike_intervals": 1,
+    "quarantined_records": 1
+  }
+}

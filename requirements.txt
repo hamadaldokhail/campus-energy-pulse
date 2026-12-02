@@ -1,0 +1,8 @@
+# Pinned to the Google Colab runtime used for the evidence run (Python 3.13, OpenJDK 21).
+pyspark==4.0.5
+delta-spark==4.0.1
+pandas==2.2.3
+numpy==2.4.6
+pyarrow==23.0.1
+matplotlib==3.10.0
+pytest==8.4.2

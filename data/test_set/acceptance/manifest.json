@@ -1,0 +1,9 @@
+{
+  "name": "acceptance",
+  "description": "Hand-written cases for the six acceptance tests",
+  "seed": null,
+  "display_tz": "Asia/Riyadh",
+  "trial_start_utc": "2026-10-31T21:00:00Z",
+  "trial_end_utc": "2026-11-02T21:00:00Z",
+  "interval_minutes": 15
+}

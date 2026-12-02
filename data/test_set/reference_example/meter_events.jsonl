@@ -1,0 +1,6 @@
+{"event_id": "ref-001", "meter_id": "M-T1", "interval_start": "2026-11-01T06:00:00Z", "received_at": "2026-11-01T06:16:05Z", "kwh": 10.0, "revision": 1}
+{"event_id": "ref-002", "meter_id": "M-T1", "interval_start": "2026-11-01T06:15:00Z", "received_at": "2026-11-01T06:31:10Z", "kwh": 12.0, "revision": 1}
+{"event_id": "ref-001", "meter_id": "M-T1", "interval_start": "2026-11-01T06:00:00Z", "received_at": "2026-11-01T07:05:00Z", "kwh": 10.0, "revision": 1}
+{"event_id": "ref-003", "meter_id": "M-T1", "interval_start": "2026-11-01T06:30:00Z", "received_at": "2026-11-01T07:10:00Z", "kwh": -4.0, "revision": 1}
+{"event_id": "ref-004", "meter_id": "M-T1", "interval_start": "2026-11-01T06:15:00Z", "received_at": "2026-11-01T08:20:00Z", "kwh": 16.0, "revision": 2}
+{"event_id": "ref-005", "meter_id": "M-T1", "interval_start": "2026-11-01T06:45:00Z", "received_at": "2026-11-01T09:40:00Z", "kwh": 24.0, "revision": 1}
