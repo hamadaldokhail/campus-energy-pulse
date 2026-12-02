@@ -1,7 +1,7 @@
 # Campus Energy Pulse (نبض الحرم)
 
 **Owner:** [@hamadaldokhail](https://github.com/hamadaldokhail)
-**Course reference:** SDA-DSC-214 · Modern Data Engineering for AI Systems (SDAIA Academy), [@SDAIAAcademy](https://github.com/SDAIAAcademy) *optional enrichment challenge*.
+**Course reference:** SDA-DSC-214 · Modern Data Engineering for AI Systems (SDAIA Academy), *optional enrichment challenge*.
 Not graded, separate from the course repository and the lab submissions.
 
 A batch-and-stream data pipeline for 15-minute electricity readings from three fictional campus buildings.
@@ -86,8 +86,8 @@ Generated data (`data/demo/`), batch files and Delta tables (`lakehouse/`) are r
 * **Corrections.** Every valid revision is appended to `silver/reading_revisions` with `available_at` (when it first reached the
   pipeline). The current table holds the highest valid revision per key, updated by a MERGE guarded by `s.revision > t.revision`,
   so an older or invalid revision can never bring back an old value. Same key + same revision + different value is a conflict:
-  logged, never applied. Gold rows of the affected building-days are recomputed; rows whose values did not change are left
-  as they were (so `computed_in_batch_id` names the batch that last changed an indicator).
+  logged, never applied. Gold rows of the affected building-days are recomputed, and only rows whose values changed are
+  rewritten (so `computed_in_batch_id` names the batch that last changed an indicator).
 * **Duplicates.** A redelivery repeats the `event_id`; it is dropped in Silver and kept in Bronze. Every message is counted, but
   coverage counts unique valid intervals: *a message is not a reading*.
 * **Missing ≠ zero.** Gold is built from the grid of *expected* intervals, so a day with no readings gets `total_kwh = NULL`
@@ -109,9 +109,8 @@ Generated data (`data/demo/`), batch files and Delta tables (`lakehouse/`) are r
 * **Batch size and performance.** At this size Spark's fixed costs dominate: on a free Colab VM a trivial job takes ~0.3 s
   and a Delta commit ~0.7 s, whatever the row count. A first version with 1-hour batches measured ~16 s per batch (175 batches,
   ~45 min), mostly two MERGE statements. Now each batch's rows are collected once and reused, the current table is MERGEd from
-  an in-memory source of winning revisions, the small Gold table is rewritten in one commit only when a value changed,
-  Delta checksum files are off, small files are compacted every 24 batches, and batches cover 3 hours. Every batch report
-  records the seconds spent in each step (`step_seconds`).
+  an in-memory source of winning revisions, Gold rewrites only building-days whose values changed (keyed `replaceWhere`),
+  whole-stage code generation is off, small files are compacted every 24 batches, and batches cover 3 hours.
 
 ## Out of scope
 
