@@ -1,7 +1,7 @@
 # Campus Energy Pulse (نبض الحرم)
 
 **Owner:** [@hamadaldokhail](https://github.com/hamadaldokhail)
-**Course reference:** SDA-DSC-214 · Modern Data Engineering for AI Systems (SDAIA Academy), *optional enrichment challenge*.
+**Course reference:** SDA-DSC-214 · Modern Data Engineering for AI Systems (SDAIA Academy), [https://github.com/SDAIAAcademy] *optional enrichment challenge*.
 Not graded, separate from the course repository and the lab submissions.
 
 A batch-and-stream data pipeline for 15-minute electricity readings from three fictional campus buildings.
